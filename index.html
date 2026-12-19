@@ -229,7 +229,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
    <div class="contact-links">
     <a data-link="email" href="#" hidden>Email me</a>
     <a data-link="linkedin" href="#" hidden target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/chukwuebuka-enoch" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/ZULUM000" target="_blank" rel="noopener">GitHub</a>
    </div>
   </section>
  </main>
@@ -245,7 +245,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
 (function(){
 'use strict';
 
-var LINKS={email:'',linkedin:'',cv:''};
+var LINKS={email:'enochjeremiah6@gmail.com',linkedin:'https://www.linkedin.com/in/chukwuebuka-enoch',cv:''};
 document.querySelectorAll('[data-link]').forEach(function(el){
  var k=el.dataset.link,v=LINKS[k];
  if(v){el.href=k==='email'?'mailto:'+v:v;el.hidden=false;}
