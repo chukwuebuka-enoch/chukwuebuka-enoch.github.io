@@ -10,9 +10,13 @@ Save PNG files in `assets/screens/` with these exact names:
 - `credit-risk.png`
 - `fraud-detection.png`
 - `portfolio-performance.png`
-- `cash-flow.png`
+- `cashflow-analysis.png`
 
 Until a file exists, its slot shows a placeholder.
+
+## Add your portrait
+
+Save your photo as `assets/profile.jpg` (or `assets/profile.png`). It appears under "About me". A portrait-shaped photo (4:5) works best. If no photo exists, the slot stays hidden.
 
 ## Add your email, LinkedIn and CV
 
