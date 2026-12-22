@@ -11,6 +11,7 @@ Save PNG files in `assets/screens/` with these exact names:
 - `fraud-detection.png`
 - `portfolio-performance.png`
 - `cashflow-analysis.png`
+- `customer-churn.png` (the Retention & Growth project, already added)
 
 Until a file exists, its slot shows a placeholder.
 

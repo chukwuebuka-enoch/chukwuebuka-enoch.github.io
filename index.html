@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chukwuebuka Enoch | Data Analyst</title>
-<meta name="description" content="Chukwuebuka Enoch is a data analyst who answers business questions with Microsoft Excel, SQL and Power BI. Explore the Financial Risk &amp; Performance Intelligence project with interactive charts.">
+<meta name="description" content="Chukwuebuka Enoch is a data analyst who answers business questions with Microsoft Excel, SQL and Power BI. Explore the Retention &amp; Growth Intelligence and Financial Risk &amp; Performance Intelligence projects with interactive charts.">
 <meta name="theme-color" content="#0e1124">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1124'/%3E%3Cpath d='M14 46V30m12 16V18m12 28V34m12 12V24' stroke='%23b794ff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +26,9 @@ a{color:inherit}
 .site-head nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
 .site-head nav a:hover{color:var(--text)}
 .hero{display:grid;gap:36px;padding:40px 0 72px}
-.hero h1{font-size:clamp(2.1rem,6.2vw,3.9rem)}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3.3rem)}
 .hero h1 span{display:block}
+.q-churn{color:var(--amber)}
 .q-credit{color:var(--violet)}
 .q-fraud{color:var(--coral)}
 .lede{max-width:34em;margin:22px 0 0;font-size:1.15rem;color:var(--text)}
@@ -50,11 +51,12 @@ section h2{font-size:clamp(1.7rem,4.2vw,2.5rem)}
 .intro{max-width:40em;margin:16px 0 0;color:var(--muted)}
 .intro-actions{margin-top:22px}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:36px 0 40px;border-radius:12px;overflow:hidden}
-.kpi{background:var(--ink);border:0;text-align:left;padding:18px 16px;color:var(--text);font:inherit;cursor:pointer}
-.kpi:hover{background:var(--panel)}
-.kpi b{display:block;font:800 clamp(1.7rem,4.4vw,2.5rem)/1.1 "Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.02em;color:var(--c)}
-.kpi span{display:block;margin-top:6px;color:var(--muted);font-size:.9rem;line-height:1.4}
-.m-credit{--c:var(--violet)}.m-fraud{--c:var(--coral)}.m-portfolio{--c:var(--cyan)}.m-cash{--c:var(--lime)}
+.kpi,.rkpi{background:var(--ink);border:0;text-align:left;padding:18px 16px;color:var(--text);font:inherit;cursor:pointer}
+.kpi:hover,.rkpi:hover{background:var(--panel)}
+.rkpi[aria-pressed="true"]{background:var(--panel);box-shadow:inset 0 -3px 0 var(--c)}
+.kpi b,.rkpi b{display:block;font:800 clamp(1.7rem,4.4vw,2.5rem)/1.1 "Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.02em;color:var(--c)}
+.kpi span,.rkpi span{display:block;margin-top:6px;color:var(--muted);font-size:.9rem;line-height:1.4}
+.m-churn{--c:var(--amber)}.m-credit{--c:var(--violet)}.m-fraud{--c:var(--coral)}.m-portfolio{--c:var(--cyan)}.m-cash{--c:var(--lime)}
 .tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}
 .tabs button{flex:none;padding:12px 14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:600 1rem Figtree,sans-serif;cursor:pointer;white-space:nowrap}
 .tabs button:hover{color:var(--text)}
@@ -67,6 +69,12 @@ section h2{font-size:clamp(1.7rem,4.2vw,2.5rem)}
 .copy li::marker{color:var(--c)}
 .copy .method{margin:18px 0 0;color:var(--muted);font-size:.95rem}
 .shots{display:grid;gap:20px;margin-top:32px}
+.how{margin:12px 0 0;color:var(--muted);font-size:.93rem}
+.scn{margin-top:32px}
+.scn input[type=range]{width:100%;accent-color:var(--c);margin:10px 0 4px}
+.scn .out{margin:10px 0 0;font-size:1.05rem}
+.scn .out strong{color:var(--c)}
+.next{margin:28px 0 0;color:var(--muted);max-width:42em}
 .shots figure{margin:0}
 .shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;cursor:zoom-in;aspect-ratio:16/9}
 .shot img{display:block;width:100%;height:100%;object-fit:contain}
@@ -104,29 +112,81 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
  <header class="site-head">
   <a class="brand" href="#top">Chukwuebuka Enoch</a>
   <nav aria-label="Main">
-   <a href="#work">Work</a><a href="#dashboard">Dashboard</a><a href="#about">About</a><a href="#contact">Contact</a>
+   <a href="#retention">Retention &amp; Growth</a><a href="#work">Financial Risk</a><a href="#dashboard">Dashboard</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
  </header>
 
  <main id="top">
   <div class="hero">
    <div>
-    <h1><span class="q-credit">Which customers will default?</span><span class="q-fraud">Which transactions are fraud?</span></h1>
+    <h1><span class="q-churn">Which customers will leave?</span><span class="q-credit">Which customers will default?</span><span class="q-fraud">Which transactions are fraud?</span></h1>
     <p class="lede">I'm Chukwuebuka Enoch, a data analyst. I answer questions like these with SQL and Power BI, then turn the answers into dashboards people can check for themselves.</p>
     <div class="actions">
-     <a class="btn primary" href="#work">See the project</a>
+     <a class="btn primary" href="#retention">See the newest project</a>
+     <a class="btn" href="#work">Financial risk project</a>
      <a class="btn" href="#contact">Contact me</a>
      <a class="btn" data-link="cv" href="#" hidden target="_blank" rel="noopener">Download CV</a>
     </div>
    </div>
-   <div class="panel m-credit" id="hero-panel">
-    <h3>Default rate by risk tier</h3>
-    <p class="sub">30,000 credit card clients. Tap a tier to see its numbers.</p>
+   <div class="panel m-churn" id="hero-panel">
+    <h3>Churn rate by risk tier</h3>
+    <p class="sub">7,043 telecom customers. Tap a tier to see its numbers.</p>
     <div class="seg" id="hero-seg" role="group" aria-label="Choose a risk tier"></div>
-    <div class="chartbox" style="height:250px"><canvas id="hero-chart" role="img" aria-label="Bar chart of default rate by risk tier: Low 11.4 percent, Medium 25.5 percent, High 54.6 percent."></canvas></div>
+    <div class="chartbox" style="height:250px"><canvas id="hero-chart" role="img" aria-label="Bar chart of churn rate by risk tier: Low 5.3 percent, Medium 29.6 percent, High 64.1 percent."></canvas></div>
     <p class="note" id="hero-note" aria-live="polite"></p>
    </div>
   </div>
+
+  <section id="retention">
+   <h2>Retention &amp; Growth Intelligence</h2>
+   <p class="intro">A four-module project on questions every business asks: who leaves, why staff quit, what sells, and which campaigns pay back. Module 1, customer churn, is live below. Staff attrition, sales performance and marketing campaigns are being added one at a time.</p>
+   <p class="intro-actions"><a class="btn primary" href="https://github.com/ZULUM000/Retention-Growth-Intelligence-Analysis" target="_blank" rel="noopener">View code on GitHub</a></p>
+
+   <div class="kpis m-churn">
+    <button class="rkpi" data-view="risk" data-mode="share"><b>26.5%</b><span>of 7,043 telecom customers left, taking 30.5% of monthly revenue</span></button>
+    <button class="rkpi" data-view="contract" data-mode="share"><b>88.6%</b><span>of everyone who left was on a month-to-month contract</span></button>
+    <button class="rkpi" data-view="tenure" data-mode="rate"><b>47.4%</b><span>of customers in their first 12 months left</span></button>
+    <button class="rkpi" data-view="risk" data-mode="rate"><b>64.1%</b><span>of High-risk customers left, against 5.3% of Low-risk</span></button>
+   </div>
+
+   <div class="module m-churn">
+    <div class="copy">
+     <h3>Which customers leave, and why?</h3>
+     <p class="data">7,043 customers from IBM's sample telecom churn dataset. 26.5% of them left in the last month.</p>
+     <ul>
+      <li>Contract type is the strongest sign: 43 in every 100 month-to-month customers left, against 3 in 100 on two-year contracts.</li>
+      <li>The first year is the danger zone: 47% of customers in their first 12 months left.</li>
+      <li>Fiber optic customers left at more than twice the rate of DSL customers (42% against 19%).</li>
+      <li>People who left named competitors and service more than price: at least a third named a competitor, and only 5% said the price was too high.</li>
+      <li>A simple risk score finds the problem group. High-risk customers are 21% of the base, left at 64%, and make up half of everyone who left.</li>
+     </ul>
+     <p class="method">Built in SQL (PostgreSQL) with rule-based segments and no machine learning, then shown in a one-page Power BI dashboard. These are patterns in one snapshot, not proof of cause.</p>
+    </div>
+    <div class="panel m-churn" id="churn-panel">
+     <div class="seg" id="churn-views" role="group" aria-label="Choose a breakdown"></div>
+     <div class="seg" id="churn-modes" role="group" aria-label="Choose what the bars show">
+      <button type="button" data-mode="rate">Churn rate</button>
+      <button type="button" data-mode="share">Share of overall churn</button>
+     </div>
+     <div class="chartbox" id="churn-box" style="height:260px"><canvas id="churn-chart" role="img"></canvas></div>
+     <p class="note" id="churn-note" aria-live="polite"></p>
+     <p class="how" id="churn-how"></p>
+    </div>
+   </div>
+
+   <div class="panel scn m-churn">
+    <h3>What if we kept some of the High-risk customers?</h3>
+    <p class="sub">An assumption, not a forecast. 954 High-risk customers left, paying $76,014 a month between them. Move the slider to see what keeping some of them would be worth, if each kept paying the same monthly charge.</p>
+    <label for="scn-range">Keep <strong id="scn-pct">10%</strong> of them</label>
+    <input type="range" id="scn-range" min="0" max="30" step="1" value="10">
+    <p class="out" id="scn-out" aria-live="polite"></p>
+   </div>
+
+   <div class="shots">
+    <figure><button class="shot" aria-label="Enlarge: Customer churn dashboard page"><img src="assets/screens/customer-churn.png" alt="Customer churn page of the Power BI dashboard, showing four KPI cards and six charts of where churn comes from" onerror="this.closest('figure').classList.add('missing')"><span class="ph">Add your screenshot as assets/screens/customer-churn.png</span></button><figcaption>The Power BI page for Module 1. Tap to enlarge.</figcaption></figure>
+   </div>
+   <p class="next">Next in this project: staff attrition, sales performance and marketing campaigns.</p>
+  </section>
 
   <section id="work">
    <h2>Financial Risk &amp; Performance Intelligence</h2>
@@ -205,7 +265,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
   </section>
 
   <section id="dashboard">
-   <h2>The Power BI dashboard</h2>
+   <h2>Financial Risk: the Power BI dashboard</h2>
    <p class="intro">The charts above show the findings. These are the five dashboard pages the project produced. Tap a page to enlarge it.</p>
    <div class="shots">
     <figure><button class="shot" aria-label="Enlarge: Executive summary"><img src="assets/screens/executive-summary.png" alt="Executive summary page of the Power BI dashboard" onerror="this.closest('figure').classList.add('missing')"><span class="ph">Add your screenshot as assets/screens/executive-summary.png</span></button><figcaption>Executive summary</figcaption></figure>
@@ -264,6 +324,17 @@ document.querySelectorAll('.shot').forEach(function(b){
  });
 });
 dlg.addEventListener('click',function(){dlg.close();});
+
+var scn=document.getElementById('scn-range');
+if(scn){
+ var money=function(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
+ var updScn=function(){
+  var p=+scn.value,mo=76014.10*p/100;
+  document.getElementById('scn-pct').textContent=p+'%';
+  document.getElementById('scn-out').innerHTML='<strong>'+Math.round(954*p/100).toLocaleString('en-US')+'</strong> customers kept, about <strong>$'+money(mo)+'</strong> a month, or <strong>$'+money(mo*12)+'</strong> over 12 months.';
+ };
+ scn.addEventListener('input',updScn);updScn();
+}
 
 if(typeof Chart==='undefined'){
  document.querySelectorAll('.chartbox').forEach(function(b){b.innerHTML='<p style="color:#a3a9cc">The chart could not load. Check your connection and refresh.</p>';});
@@ -366,14 +437,73 @@ function make(canvas,v,color,onPick){
  return new Chart(canvas,{type:'bar',data:{labels:v.labels,datasets:datasets},options:opts});
 }
 
+/* Retention & Growth: customer churn */
+var TOTAL=7043,BASE=26.54,LEFT=1869;
+var CH={
+ contract:{label:'Contract',labels:['Month-to-month','One year','Two year'],cust:[3875,1473,1695],left:[1655,166,48],
+  note:{rate:'Month-to-month customers left at 42.7%, against 2.8% on two-year contracts.',share:'Month-to-month customers account for 23.50 of the 26.54 points: almost 89% of everyone who left.'}},
+ tenure:{label:'Time with the company',labels:['0-12 months','13-24 months','25-48 months','49-72 months'],cust:[2186,1024,1594,2239],left:[1037,294,325,213],
+  note:{rate:'Nearly half (47.4%) of customers in their first year left, against 9.5% after four years.',share:'The first year alone accounts for 14.72 of the 26.54 points: more than half of everyone who left.'}},
+ payment:{label:'Payment method',labels:['Electronic check','Mailed check','Bank transfer (auto)','Credit card (auto)'],cust:[2365,1612,1544,1522],left:[1071,308,258,232],
+  note:{rate:'45.3% of electronic-check customers left, against 15.2% to 19.1% for the other methods.',share:'Electronic check accounts for 15.21 points, though only a third of customers use it (2,365 of 7,043).'}},
+ internet:{label:'Internet type',labels:['Fiber optic','DSL','No internet'],cust:[3096,2421,1526],left:[1297,459,113],
+  note:{rate:'Fiber optic customers left at 41.9% and DSL at 19.0%. Customers without internet rarely left (7.4%).',share:'Fiber optic alone accounts for 18.42 of the 26.54 points.'}},
+ addons:{label:'Protection add-ons',labels:['None of the 4','1 add-on','2 add-ons','3 add-ons','All 4'],cust:[1267,1467,1372,941,470],left:[718,570,326,117,25],
+  extra:'Internet customers only. The 1,526 customers without internet are left out, so these bars add up to 24.93, not 26.54.',
+  note:{rate:'Churn falls with every protection add-on: 56.7% with none, 5.3% with all four.',share:'Customers with none of the four add-ons account for 10.19 points, the most of any group here.'}},
+ risk:{label:'Risk tier',labels:['Low','Medium','High'],cust:[2998,2557,1488],left:[159,756,954],
+  note:{rate:'64.1% of High-risk customers left, against 5.3% of Low-risk customers.',share:'The High tier is 21% of customers but accounts for 13.55 of the 26.54 points: about half of everyone who left.'}},
+ reasons:{label:'Why they left',only:true,labels:['Support staff attitude','Competitor speeds','Competitor data','Don\u2019t know','Competitor offer','Provider attitude','Competitor devices','Network reliability','Product dissatisfaction','Price too high'],left:[192,189,162,154,140,135,130,103,102,98],
+  note:{share:'At least a third of customers who left named a competitor (speeds, data, an offer or devices). Only 5.2% said the price was too high.'},
+  extra:'Share of all 1,869 customers who left. Shows the ten most common reasons only.'}
+};
+var churnState={view:'contract',mode:'rate',chart:null};
+var churnViews=document.getElementById('churn-views'),churnModes=document.getElementById('churn-modes');
+Object.keys(CH).forEach(function(k){
+ var b=document.createElement('button');b.type='button';b.textContent=CH[k].label;b.dataset.view=k;
+ b.addEventListener('click',function(){churnShow(k,churnState.mode);});churnViews.appendChild(b);
+});
+churnModes.querySelectorAll('button').forEach(function(b){
+ b.addEventListener('click',function(){churnShow(churnState.view,b.dataset.mode);});
+});
+function churnShow(view,mode){
+ var d=CH[view];if(d.only)mode='share';
+ var n=d.labels.length,data,v;
+ if(d.only){data=d.left.map(function(x){return x/LEFT*100;});}
+ else if(mode==='rate'){data=d.left.map(function(x,i){return x/d.cust[i]*100;});}
+ else{data=d.left.map(function(x){return x/TOTAL*100;});}
+ v={kind:'hbar',labels:d.labels,data:data,
+  fmt:mode==='rate'?pct:function(x){return x.toFixed(2)+'%';},tick:function(x){return x+'%';},
+  axis:mode==='rate'?'Share of the group that left':(d.only?'Share of everyone who left':'Points of the overall 26.54%')};
+ if(mode==='rate')v.baseline={value:BASE,label:'All customers 26.5%'};
+ if(churnState.chart)churnState.chart.destroy();
+ document.getElementById('churn-box').style.height=(n*46+80)+'px';
+ var canvas=document.getElementById('churn-chart');
+ churnState.chart=make(canvas,v,'#ffb454');churnState.view=view;churnState.mode=mode;
+ churnViews.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===view));});
+ churnModes.hidden=!!d.only;
+ churnModes.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===mode));});
+ document.querySelectorAll('.rkpi').forEach(function(k){k.setAttribute('aria-pressed',String(k.dataset.view===view&&k.dataset.mode===mode));});
+ var txt=d.note[mode];
+ document.getElementById('churn-note').textContent=txt;
+ var how=mode==='rate'?'Churn rate: the share of each group that left. The dashed line is the overall 26.5%.':'Share of overall churn: each group\u2019s slice of the 26.54% overall rate. It equals the group\u2019s churn rate times its share of all customers, so month-to-month is 42.7% x 55% = 23.5 points.';
+ if(d.only)how=d.extra;else if(d.extra)how=d.extra+' '+how;
+ document.getElementById('churn-how').textContent=how;
+ canvas.setAttribute('aria-label','Customer churn by '+d.label.toLowerCase()+'. '+txt);
+}
+document.querySelectorAll('.rkpi').forEach(function(k){
+ k.addEventListener('click',function(){churnShow(k.dataset.view,k.dataset.mode);document.getElementById('churn-panel').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});});
+});
+churnShow('contract','rate');
+
 /* Hero: tap a risk tier */
 var TIERS=[
- {n:'Low',c:10949,r:11.44,t:'The lowest-risk group.'},
- {n:'Medium',c:17234,r:25.48,t:'A little above the 22.1% average.'},
- {n:'High',c:1817,r:54.6,t:'Nearly five times the Low tier\u2019s default rate.'}
+ {n:'Low',c:2998,r:5.30,t:'The lowest-risk group: about 1 in 20 left.'},
+ {n:'Medium',c:2557,r:29.57,t:'A little above the 26.5% average.'},
+ {n:'High',c:1488,r:64.11,t:'About twelve times the Low tier\u2019s churn rate.'}
 ];
-var heroView={kind:'vbar',labels:TIERS.map(function(t){return t.n;}),data:TIERS.map(function(t){return t.r;}),fmt:pct,tick:function(x){return x+'%';},baseline:{value:22.12,label:'All clients 22.1%'},sel:2};
-var heroChart=make(document.getElementById('hero-chart'),heroView,'#b794ff',pickTier);
+var heroView={kind:'vbar',labels:TIERS.map(function(t){return t.n;}),data:TIERS.map(function(t){return t.r;}),fmt:pct,tick:function(x){return x+'%';},baseline:{value:26.54,label:'All customers 26.5%'},sel:2};
+var heroChart=make(document.getElementById('hero-chart'),heroView,'#ffb454',pickTier);
 var heroSeg=document.getElementById('hero-seg'),heroNote=document.getElementById('hero-note');
 TIERS.forEach(function(t,i){
  var b=document.createElement('button');b.type='button';b.textContent=t.n+' risk';b.dataset.i=i;
@@ -381,10 +511,10 @@ TIERS.forEach(function(t,i){
 });
 function pickTier(i){
  var t=TIERS[i];
- heroChart.data.datasets[0].backgroundColor=TIERS.map(function(_,j){return j===i?'#b794ff':'#b794ff59';});
+ heroChart.data.datasets[0].backgroundColor=TIERS.map(function(_,j){return j===i?'#ffb454':'#ffb45459';});
  heroChart.update();
  heroSeg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.i===i));});
- heroNote.innerHTML='<strong>'+t.n+' risk:</strong> '+num(t.c)+' clients, '+t.r.toFixed(1)+'% defaulted. '+t.t;
+ heroNote.innerHTML='<strong>'+t.n+' risk:</strong> '+num(t.c)+' customers, '+t.r.toFixed(1)+'% left. '+t.t;
 }
 pickTier(2);
 
